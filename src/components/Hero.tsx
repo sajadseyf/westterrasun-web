@@ -1,6 +1,9 @@
 import { LentilPod, SunMark, WaveDivider } from "./icons";
+import { getContent } from "@/lib/content";
 
-export function Hero() {
+export async function Hero() {
+  const { hero } = await getContent();
+
   return (
     <section
       id="top"
@@ -27,18 +30,15 @@ export function Hero() {
       <div className="relative mx-auto flex max-w-6xl flex-col items-start px-6 pb-28 pt-20 md:pt-28">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sun-400/40 bg-sand-50/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-ocean-700">
           <LentilPod className="h-4 w-4 text-sun-600" />
-          Saskatchewan Grown &middot; Vancouver Shipped
+          {hero.badge}
         </div>
 
         <h1 className="font-display max-w-3xl text-5xl font-medium leading-[1.08] tracking-tight text-ocean-900 md:text-7xl">
-          Where prairie sun meets the{" "}
-          <span className="italic text-ocean-600">Pacific</span> coast.
+          {hero.title}
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75 md:text-xl">
-          WestTerraSun grows and sources premium lentils and pulse crops
-          across Saskatchewan, and exports them to the world directly from
-          our own office on the coast in Vancouver.
+          {hero.subtitle}
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">

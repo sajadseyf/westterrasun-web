@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# admin-edited site content (local only until a real database is connected)
+/data/content.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

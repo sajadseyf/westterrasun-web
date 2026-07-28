@@ -1,4 +1,8 @@
-export function Contact() {
+import { getContent } from "@/lib/content";
+
+export async function Contact() {
+  const { contact } = await getContent();
+
   return (
     <section id="contact" className="bg-sand-50">
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
@@ -20,16 +24,26 @@ export function Contact() {
               <p>
                 <span className="font-semibold text-ocean-800">Office</span>
                 <br />
-                Vancouver, British Columbia, Canada
+                {contact.office}
               </p>
               <p>
                 <span className="font-semibold text-ocean-800">Email</span>
                 <br />
                 <a
-                  href="mailto:trade@westterrasun.com"
+                  href={`mailto:${contact.email}`}
                   className="underline decoration-sun-400 underline-offset-4 hover:text-ocean-600"
                 >
-                  trade@westterrasun.com
+                  {contact.email}
+                </a>
+              </p>
+              <p>
+                <span className="font-semibold text-ocean-800">Phone</span>
+                <br />
+                <a
+                  href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}
+                  className="underline decoration-sun-400 underline-offset-4 hover:text-ocean-600"
+                >
+                  {contact.phone}
                 </a>
               </p>
             </div>
