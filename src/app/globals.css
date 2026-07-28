@@ -1,8 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf7ee;
+  --foreground: #24211b;
+
+  /* Saskatchewan sun / wheat field */
+  --color-sun-50: #fff8e8;
+  --color-sun-100: #ffedc2;
+  --color-sun-300: #f6c85f;
+  --color-sun-400: #f0af35;
+  --color-sun-500: #e6952a;
+  --color-sun-600: #cf7a1f;
+  --color-sun-700: #a85e18;
+
+  /* Vancouver Pacific coast */
+  --color-ocean-50: #eaf6f6;
+  --color-ocean-300: #6cb8bd;
+  --color-ocean-400: #3a97a0;
+  --color-ocean-500: #1f7883;
+  --color-ocean-600: #145b66;
+  --color-ocean-700: #0c414a;
+  --color-ocean-900: #082830;
+
+  --color-sand-50: #fbf7ee;
+  --color-sand-100: #f4ecd8;
+  --color-sand-200: #e8dcbc;
+
+  --color-ink: #24211b;
 }
 
 @theme inline {
@@ -10,17 +34,71 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
+  --font-display: var(--font-fraunces);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-sun-50: var(--color-sun-50);
+  --color-sun-100: var(--color-sun-100);
+  --color-sun-300: var(--color-sun-300);
+  --color-sun-400: var(--color-sun-400);
+  --color-sun-500: var(--color-sun-500);
+  --color-sun-600: var(--color-sun-600);
+  --color-sun-700: var(--color-sun-700);
+
+  --color-ocean-50: var(--color-ocean-50);
+  --color-ocean-300: var(--color-ocean-300);
+  --color-ocean-400: var(--color-ocean-400);
+  --color-ocean-500: var(--color-ocean-500);
+  --color-ocean-600: var(--color-ocean-600);
+  --color-ocean-700: var(--color-ocean-700);
+  --color-ocean-900: var(--color-ocean-900);
+
+  --color-sand-50: var(--color-sand-50);
+  --color-sand-100: var(--color-sand-100);
+  --color-sand-200: var(--color-sand-200);
+
+  --color-ink: var(--color-ink);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Horizon divider: prairie gold fading into Pacific teal, sun disc rising at the seam */
+.horizon-divider {
+  position: relative;
+  height: 5rem;
+  background: linear-gradient(
+    180deg,
+    var(--color-sun-100) 0%,
+    var(--color-ocean-50) 100%
+  );
+  overflow: hidden;
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wave-drift {
+  animation: drift 22s linear infinite;
 }
